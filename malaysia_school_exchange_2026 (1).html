@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysia School Exchange 2026 | 文化交流イベント企画ハブ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        meishu: {
+                            blue: '#1E3A8A',
+                            light: '#EFF6FF',
+                            accent: '#F59E0B',
+                            red: '#DC2626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .tab-active {
+            border-bottom: 3px solid #1E3A8A;
+            color: #1E3A8A;
+            font-weight: 700;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            header, footer, #toast, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            section {
+                box-shadow: none !important;
+                border-color: #cbd5e1 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-meishu-blue text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+                    M
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight" data-i18n="siteTitle">
+                        マレーシア学校交流 2026
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium" data-i18n="siteSubtitle">
+                        文化交流イベント 企画・資料ハブ
+                    </p>
+                </div>
+            </div>
+
+            <!-- Language Toggle Switch -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                <button onclick="setLanguage('ja')" id="btn-ja" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-meishu-blue shadow-sm">
+                    日本語
+                </button>
+                <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    English
+                </button>
+                <button onclick="setLanguage('ms')" id="btn-ms" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    Melayu
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- Hero Section & Creative Freedom Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-10 shadow-lg">
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold">
+                    <span data-i18n="heroBadge">✨ 企画チームのみなさんへ</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+                    去年の真似をする必要はありません。<br>ここは、みなさんのステージです！
+                </h2>
+                <p class="text-sm sm:text-base text-blue-100 leading-relaxed" data-i18n="heroDesc">
+                    このサイトには、過去2年間のプログラムや昨年のスライド・代表挨拶など、参考になる資料をすべてまとめました。ただし、これらはあくまで「ヒント」です。今年のメンバーならではの新しいアイデア、やってみたい企画、自分たちの強みを活かした30分間を自由に作ってください！
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#planner-section" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm transition shadow-md">
+                        <span data-i18n="heroCta1">30分プランを作成する</span> →
+                    </a>
+                    <a href="#archives-section" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+                        <span data-i18n="heroCta2">過去の資料を見る</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Decorative Flags / Shapes -->
+            <div class="hidden md:flex absolute right-8 bottom-6 flex-col items-end opacity-20 select-none pointer-events-none">
+                <span class="text-7xl">🇯🇵 × 🇲🇾</span>
+            </div>
+        </section>
+
+        <!-- Key Mission & Constraints Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="text-2xl mb-2">⏱️</div>
+                <h3 class="font-bold text-slate-900 text-sm" data-i18n="card1Title">明秀の持ち時間</h3>
+                <p class="text-2xl font-extrabold text-meishu-blue mt-1" data-i18n="card1Val">約30分</p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="card1Sub">パフォーマンス・交流企画</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="text-2xl mb-2">🎤</div>
+                <h3 class="font-bold text-slate-900 text-sm" data-i18n="card2Title">代表者スピーチ</h3>
+                <p class="text-lg font-extrabold text-meishu-blue mt-1" data-i18n="card2Val">ウェルカムセレモニー</p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="card2Sub">英語で挨拶（昨年の例あり）</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="text-2xl mb-2">📩</div>
+                <h3 class="font-bold text-slate-900 text-sm" data-i18n="card3Title">事前連絡が必要</h3>
+                <p class="text-lg font-extrabold text-amber-600 mt-1" data-i18n="card3Val">日本旅行 川井さん経由</p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="card3Sub">先方の準備のため決定次第連絡</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="text-2xl mb-2">💡</div>
+                <h3 class="font-bold text-slate-900 text-sm" data-i18n="card4Title">現在の伝達事項</h3>
+                <p class="text-lg font-extrabold text-emerald-600 mt-1" data-i18n="card4Val">盆踊り・ソーラン節</p>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="card4Sub">全体で行う可能性のみ伝達済み</p>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs for Consolidated Info -->
+        <section id="archives-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="border-b border-slate-200 bg-slate-50/70 px-4 sm:px-6 overflow-x-auto">
+                <nav class="flex gap-6 min-w-max" aria-label="Tabs">
+                    <button onclick="switchTab('tab-slides')" id="nav-tab-slides" class="tab-btn tab-active py-4 text-sm transition-colors" data-i18n="tabSlides">
+                        📊 昨年のスライド構成 & クイズ
+                    </button>
+                    <button onclick="switchTab('tab-speech')" id="nav-tab-speech" class="tab-btn py-4 text-sm text-slate-500 hover:text-slate-800 transition-colors" data-i18n="tabSpeech">
+                        📝 昨年の代表者挨拶
+                    </button>
+                    <button onclick="switchTab('tab-schedules')" id="nav-tab-schedules" class="tab-btn py-4 text-sm text-slate-500 hover:text-slate-800 transition-colors" data-i18n="tabSchedules">
+                        📅 過去2年間のスケジュール
+                    </button>
+                    <button onclick="switchTab('tab-info')" id="nav-tab-info" class="tab-btn py-4 text-sm text-slate-500 hover:text-slate-800 transition-colors" data-i18n="tabInfo">
+                        🎁 お土産・その他メモ
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab 1: Last Year's Slides Breakdown & Interactive Quiz -->
+            <div id="tab-slides" class="tab-content p-6 sm:p-8 fade-in space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900" data-i18n="slidesTitle">
+                            昨年度の発表内容（全29スライドの概要）
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1" data-i18n="slidesSubtitle">
+                            昨年は代表生徒が司会を担当し、以下の5つのパートで構成されました。
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-meishu-blue border border-blue-200" data-i18n="slidesRefBadge">
+                        参考例（変更・アレンジ自由）
+                    </span>
+                </div>
+
+                <!-- 5 Parts Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div class="text-xs font-bold text-meishu-blue bg-blue-100 inline-block px-2 py-0.5 rounded-md">Part 1</div>
+                        <h4 class="font-bold text-slate-900" data-i18n="part1Title">① 茨城・日立・明秀学園の紹介</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" data-i18n="part1Desc">
+                            日本の位置や茨城県（太平洋側）、日立市の有名企業（HITACHIの家電やロゴ）、神峰山、明秀学園の部活動（サッカー、卓球、吹奏楽、書道、野球、テニス、バレー、バスケ、陸上）や海外研修（アメリカ・カナダ・マレーシア）を紹介。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div class="text-xs font-bold text-meishu-blue bg-blue-100 inline-block px-2 py-0.5 rounded-md">Part 2</div>
+                        <h4 class="font-bold text-slate-900" data-i18n="part2Title">② クイズ大会（全4問）</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" data-i18n="part2Desc">
+                            日本の国花（桜）、日本の象徴の鳥（鶴）、暑さ対策の道具（扇子・うちわ）、盆踊りはどれ？の4問で会場を盛り上げました。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div class="text-xs font-bold text-meishu-blue bg-blue-100 inline-block px-2 py-0.5 rounded-md">Part 3</div>
+                        <h4 class="font-bold text-slate-900" data-i18n="part3Title">③ ソーラン節披露</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" data-i18n="part3Desc">
+                            サッカー部・バスケ部の生徒が中心となって迫力あるソーラン節を披露しました。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div class="text-xs font-bold text-meishu-blue bg-blue-100 inline-block px-2 py-0.5 rounded-md">Part 4</div>
+                        <h4 class="font-bold text-slate-900" data-i18n="part4Title">④ バディとプレゼント交換</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" data-i18n="part4Desc">
+                            用意してきた手土産をバディ（ペアの生徒）と交換して交流を深めました。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div class="text-xs font-bold text-meishu-blue bg-blue-100 inline-block px-2 py-0.5 rounded-md">Part 5</div>
+                        <h4 class="font-bold text-slate-900" data-i18n="part5Title">⑤ 班ごとの交流活動</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" data-i18n="part5Desc">
+                            小グループに分かれ、現地の生徒の名前をカタカナで書いてあげるミニ企画を実施しました。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Sample Quiz from Last Year's Deck -->
+                <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-bold text-indigo-950 flex items-center gap-2">
+                            🎯 <span data-i18n="quizTryTitle">昨年のクイズを体験してみよう！</span>
+                        </h4>
+                        <span class="text-xs font-semibold text-indigo-700" id="quiz-progress">Q1 / 4</span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm sm:text-base" id="quiz-question">Loading...</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="quiz-options"></div>
+                    <div id="quiz-feedback" class="hidden text-sm font-bold p-3 rounded-xl"></div>
+                    <div class="flex justify-end">
+                        <button onclick="nextQuiz()" id="quiz-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                            <span data-i18n="quizNext">次の問題へ →</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Last Year's Speech -->
+            <div id="tab-speech" class="tab-content hidden p-6 sm:p-8 fade-in space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900" data-i18n="speechTitle">
+                            昨年の代表者挨拶（ウェルカムセレモニー）
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1" data-i18n="speechMeta">
+                            2026年2月23日 発表 / 2年3組 中村直人さん
+                        </p>
+                    </div>
+                    <button onclick="copySpeech()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                        📋 <span data-i18n="copyBtn">テキストをコピー</span>
+                    </button>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 font-sans text-slate-800 leading-relaxed whitespace-pre-line text-sm sm:text-base" id="speech-text">Hello everyone.
+My name is Naoto Nakamura and I am a second-year student from Meishu Gakuen Hitachi High School in Japan.
+On behalf of my school, thank you very much for inviting us and welcoming us so warmly today.
+We are very happy and honored to be here in Malaysia and to have this opportunity to meet you.
+We have been looking forward to this school exchange, and we are excited to learn about your culture, your school life, and your country.
+Through this exchange, we hope to become good friends, share many experiences, and understand each other better.
+We want to take these wonderful memories and friendships back to Japan with us.
+Thank you again for this precious opportunity.
+Let’s enjoy our time together and make this exchange a great one.
+Thank you.</div>
+
+                <p class="text-xs text-slate-500 bg-amber-50 border border-amber-200 p-3 rounded-xl" data-i18n="speechNote">
+                    💡 ヒント：長さや構成の参考にしてください。今年の代表者自身の言葉でアレンジすると、より気持ちが伝わります！
+                </p>
+            </div>
+
+            <!-- Tab 3: Past 2 Years Schedules -->
+            <div id="tab-schedules" class="tab-content hidden p-6 sm:p-8 fade-in space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900" data-i18n="schedTitle">
+                        過去2年間の交流プログラム（タイムスケジュール）
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1" data-i18n="schedSubtitle">
+                        当日の流れをイメージするための参考資料です。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 2024 Schedule -->
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="bg-slate-800 text-white p-4">
+                            <div class="text-xs text-slate-300 font-semibold">2024年2月20日（一昨年）</div>
+                            <div class="font-bold text-base mt-0.5">Kolej Komuniti Selayang</div>
+                            <div class="text-xs text-slate-300 mt-1">明秀: 生徒188名 / 教員12名 / 添乗4名</div>
+                        </div>
+                        <div class="p-4 space-y-3 text-xs sm:text-sm bg-white flex-1">
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:00</span>
+                                <span>到着・集合写真撮影</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:10</span>
+                                <span>バディマッチング（日本1名 × 現地1名）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:20</span>
+                                <span>ウェルカムセレモニー（両校教員挨拶・生徒代表挨拶・記念品交換）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:45</span>
+                                <span>文化パフォーマンス（現地：ダンス20分＋歌5分 / 日本：20分）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">10:30</span>
+                                <span>マレーシアの伝統ゲーム体験（60分：Congkak, Batu Seremban, Teng Teng 等から3種目）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">11:40</span>
+                                <span>学科別アクティビティ（60分：菓子作り、テ・タリック作り、マグネット、レーザー彫刻など）</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">12:50</span>
+                                <span>昼食 → 13:30 終了・お別れ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2025 Schedule -->
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="bg-meishu-blue text-white p-4">
+                            <div class="text-xs text-blue-200 font-semibold">2025年2月18日（昨年）</div>
+                            <div class="font-bold text-base mt-0.5">SMK USJ 12</div>
+                            <div class="text-xs text-blue-200 mt-1">明秀: 生徒216名 / 現地: 生徒108名</div>
+                        </div>
+                        <div class="p-4 space-y-3 text-xs sm:text-sm bg-white flex-1">
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:00</span>
+                                <span>到着・現地伝統打楽器（Kompang）による歓迎セレモニー</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:15</span>
+                                <span>バディマッチング（日本2名 × 現地1名）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:45</span>
+                                <span>ウェルカムスピーチ（両校教員・両校生徒代表）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">09:50</span>
+                                <span>両校の文化パフォーマンス（ダンス・ラジオ体操など）</span>
+                            </div>
+                            <div class="flex gap-3 border-b border-slate-100 pb-2">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">10:30</span>
+                                <span>伝統ゲーム体験（Congkak, Batu Seremban, Sepak Takraw, Galah Panjang 等）</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <span class="font-mono font-bold text-meishu-blue w-14 shrink-0">12:20</span>
+                                <span>昼食（チキンライス等） → 13:15 終了・お別れ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Gifts & Notes -->
+            <div id="tab-info" class="tab-content hidden p-6 sm:p-8 fade-in space-y-4">
+                <h3 class="text-xl font-bold text-slate-900" data-i18n="infoTitle">
+                    プレゼント・手土産・連絡事項
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/70 space-y-2">
+                        <h4 class="font-bold text-amber-900 flex items-center gap-2">
+                            🎁 <span data-i18n="giftStudentTitle">生徒がバディに渡す手土産</span>
+                        </h4>
+                        <p class="text-sm text-amber-950/90 leading-relaxed" data-i18n="giftStudentDesc">
+                            1月14日に全体配信でお知らせ予定です。現地のバディはそこそこ良いものを用意してくれるそうなので、みなさんも喜んでもらえるものを準備しましょう。（※企画チームはスケジュール内で「いつ渡すか」だけ考えておけばOKです！）
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                            🏫 <span data-i18n="giftTeacherTitle">教員側で準備するもの（参考）</span>
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed" data-i18n="giftTeacherDesc">
+                            学校同士の記念品（昨年は浴衣）や、学校交流以外の企業訪問先への箱菓子は先生方で準備します。みなさんは文化交流イベントの企画に集中してください！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 30-Minute Performance Planner -->
+        <section id="planner-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2" data-i18n="plannerBadge">
+                        インタラクティブ企画ボード
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="plannerTitle">
+                        今年の30分間を自由にデザインしよう！
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1" data-i18n="plannerDesc">
+                        去年の項目をベースに編集・削除しても、ゼロから新しい企画を追加してもOKです。決まった案はコピーして先生に提出できます。
+                    </p>
+                </div>
+                <!-- Total Minutes Counter -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-center shrink-0 min-w-[140px]">
+                    <div class="text-xs font-semibold text-slate-500" data-i18n="totalTimeLabel">合計時間</div>
+                    <div class="text-2xl font-extrabold" id="total-minutes-display">
+                        <span id="total-minutes" class="text-meishu-blue">30</span> <span class="text-sm font-bold text-slate-500">/ 30 min</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                        <div id="time-progress-bar" class="h-full bg-meishu-blue transition-all duration-300" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List of Segments -->
+            <div id="planner-list" class="space-y-3"></div>
+
+            <!-- Add New Idea Form -->
+            <div class="no-print bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-4 sm:p-5">
+                <h3 class="text-sm font-bold text-slate-800 mb-3" data-i18n="addIdeaTitle">
+                    ＋ 新しいアイデアを追加する
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <input type="text" id="new-idea-title" placeholder="企画名（例：けん玉・折り紙体験、K-POP/J-POPダンス）" class="sm:col-span-6 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-meishu-blue bg-white">
+                    <input type="number" id="new-idea-mins" min="1" max="30" value="5" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-meishu-blue bg-white">
+                    <input type="text" id="new-idea-note" placeholder="メモ・必要な準備（音響など）" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-meishu-blue bg-white">
+                    <button onclick="addIdea()" class="sm:col-span-1 px-4 py-2.5 rounded-xl bg-meishu-blue hover:bg-blue-800 text-white font-bold text-sm transition shadow-sm" data-i18n="addBtn">
+                        追加
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="resetPlanner()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="resetBtn">
+                        昨年の例にリセット
+                    </button>
+                    <span id="save-status" class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full" data-i18n="savedStatus">
+                        💾 端末に自動保存されます
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-bold transition shadow-sm flex items-center gap-2">
+                        🖨️ <span data-i18n="printBtn">印刷・PDF保存</span>
+                    </button>
+                    <button onclick="copyPlan()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-md flex items-center gap-2">
+                        📋 <span data-i18n="copyPlanBtn">この企画案をコピーして先生に送る</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+            Meishu Gakuen Hitachi High School — Malaysia School Exchange Program 2026
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Never use alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-bold flex items-center gap-2 transition-all">
+        <span id="toast-msg">Copied!</span>
+    </div>
+
+    <script>
+        // Translations Dictionary (Japanese, English, Bahasa Melayu)
+        const i18n = {
+            ja: {
+                siteTitle: "マレーシア学校交流 2026",
+                siteSubtitle: "文化交流イベント 企画・資料ハブ",
+                heroBadge: "✨ 企画チームのみなさんへ",
+                heroTitle: "去年の真似をする必要はありません。\nここは、みなさんのステージです！",
+                heroDesc: "このサイトには、過去2年間のプログラムや昨年のスライド・代表挨拶など、参考になる資料をすべてまとめました。ただし、これらはあくまで「ヒント」です。今年のメンバーならではの新しいアイデア、やってみたい企画、自分たちの強みを活かした30分間を自由に作ってください！",
+                heroCta1: "30分プランを作成する",
+                heroCta2: "過去の資料を見る",
+                card1Title: "明秀の持ち時間",
+                card1Val: "約30分",
+                card1Sub: "パフォーマンス・交流企画",
+                card2Title: "代表者スピーチ",
+                card2Val: "ウェルカムセレモニー",
+                card2Sub: "英語で挨拶（昨年の例あり）",
+                card3Title: "事前連絡が必要",
+                card3Val: "日本旅行 川井さん経由",
+                card3Sub: "先方の準備のため決定次第連絡",
+                card4Title: "現在の伝達事項",
+                card4Val: "盆踊り・ソーラン節",
+                card4Sub: "全体で行う可能性のみ伝達済み",
+                tabSlides: "📊 昨年のスライド構成 & クイズ",
+                tabSpeech: "📝 昨年の代表者挨拶",
+                tabSchedules: "📅 過去2年間のスケジュール",
+                tabInfo: "🎁 お土産・その他メモ",
+                slidesTitle: "昨年度の発表内容（全29スライドの概要）",
+                slidesSubtitle: "昨年は代表生徒が司会を担当し、以下の5つのパートで構成されました。",
+                slidesRefBadge: "参考例（変更・アレンジ自由）",
+                part1Title: "① 茨城・日立・明秀学園の紹介",
+                part1Desc: "日本の位置や茨城県（太平洋側）、日立市の有名企業（HITACHIの家電やロゴ）、神峰山、明秀学園の部活動や海外研修を紹介。",
+                part2Title: "② クイズ大会（全4問）",
+                part2Desc: "日本の国花（桜）、日本の象徴の鳥（鶴）、暑さ対策の道具（扇子・うちわ）、盆踊りはどれ？の4問で会場を盛り上げました。",
+                part3Title: "③ ソーラン節披露",
+                part3Desc: "サッカー部・バスケ部の生徒が中心となって迫力あるソーラン節を披露しました。",
+                part4Title: "④ バディとプレゼント交換",
+                part4Desc: "用意してきた手土産をバディ（ペアの生徒）と交換して交流を深めました。",
+                part5Title: "⑤ 班ごとの交流活動",
+                part5Desc: "小グループに分かれ、現地の生徒の名前をカタカナで書いてあげるミニ企画を実施しました。",
+                quizTryTitle: "昨年のクイズを体験してみよう！",
+                quizNext: "次の問題へ →",
+                speechTitle: "昨年の代表者挨拶（ウェルカムセレモニー）",
+                speechMeta: "2026年2月23日 発表 / 2年3組 中村直人さん",
+                copyBtn: "テキストをコピー",
+                speechNote: "💡 ヒント：長さや構成の参考にしてください。今年の代表者自身の言葉でアレンジすると、より気持ちが伝わります！",
+                schedTitle: "過去2年間の交流プログラム（タイムスケジュール）",
+                schedSubtitle: "当日の流れをイメージするための参考資料です。",
+                infoTitle: "プレゼント・手土産・連絡事項",
+                giftStudentTitle: "生徒がバディに渡す手土産",
+                giftStudentDesc: "1月14日に全体配信でお知らせ予定です。現地のバディはそこそこ良いものを用意してくれるそうなので、みなさんも喜んでもらえるものを準備しましょう。（※企画チームはスケジュール内で「いつ渡すか」だけ考えておけばOKです！）",
+                giftTeacherTitle: "教員側で準備するもの（参考）",
+                giftTeacherDesc: "学校同士の記念品（昨年は浴衣）や、学校交流以外の企業訪問先への箱菓子は先生方で準備します。みなさんは文化交流イベントの企画に集中してください！",
+                plannerBadge: "インタラクティブ企画ボード",
+                plannerTitle: "今年の30分間を自由にデザインしよう！",
+                plannerDesc: "去年の項目をベースに編集・削除しても、ゼロから新しい企画を追加してもOKです。決まった案はコピーして先生に提出できます。",
+                totalTimeLabel: "合計時間",
+                addIdeaTitle: "＋ 新しいアイデアを追加する",
+                addBtn: "追加",
+                resetBtn: "昨年の例にリセット",
+                copyPlanBtn: "この企画案をコピーして先生に送る",
+                printBtn: "印刷・PDF保存",
+                savedStatus: "💾 端末に自動保存されます",
+                toastCopied: "クリップボードにコピーしました！",
+                toastAdded: "アイデアを追加しました！",
+                toastEmpty: "企画名を入力してください"
+            },
+            en: {
+                siteTitle: "Malaysia School Exchange 2026",
+                siteSubtitle: "Cultural Exchange Event Planning Hub",
+                heroBadge: "✨ To the Student Planning Committee",
+                heroTitle: "You do NOT have to copy last year.\nThis is YOUR stage!",
+                heroDesc: "We’ve gathered past schedules, last year’s slides, and the welcome speech here as references. Think of them as inspiration only! Your fresh ideas, creativity, and unique strengths are what will make this 30-minute exchange unforgettable.",
+                heroCta1: "Build Your 30-Min Plan",
+                heroCta2: "Explore Past Materials",
+                card1Title: "Meishu's Time Slot",
+                card1Val: "~30 Minutes",
+                card1Sub: "Performance & Interactive Activities",
+                card2Title: "Welcome Speech",
+                card2Val: "Welcome Ceremony",
+                card2Sub: "Delivered in English (sample inside)",
+                card3Title: "Advance Notice",
+                card3Val: "Via Mr./Ms. Kawai",
+                card3Sub: "So the host school can prepare",
+                card4Title: "Flagged Possibilities",
+                card4Val: "Bon Odori / Soran Bushi",
+                card4Sub: "Already mentioned as a possibility",
+                tabSlides: "📊 Last Year's Slides & Quiz",
+                tabSpeech: "📝 Welcome Speech",
+                tabSchedules: "📅 Past 2 Years Schedules",
+                tabInfo: "🎁 Gifts & Notes",
+                slidesTitle: "Last Year's Presentation (29-Slide Overview)",
+                slidesSubtitle: "Student MCs hosted 5 main segments last year.",
+                slidesRefBadge: "Reference Only (Customize Freely)",
+                part1Title: "1. Intro to Ibaraki, Hitachi & Meishu",
+                part1Desc: "Introduced Japan's location, Ibaraki Prefecture, Hitachi appliances/logo, Mt. Kamine, school clubs, and study abroad programs (US, Canada, Malaysia).",
+                part2Title: "2. Japan Quiz (4 Questions)",
+                part2Desc: "Fun trivia: Japan's national flower (Sakura), national bird (Crane), summer cooling item (Fan), and recognizing Bon Odori.",
+                part3Title: "3. Soran Bushi Dance",
+                part3Desc: "A high-energy performance led by the soccer and basketball clubs.",
+                part4Title: "4. Buddy Gift Exchange",
+                part4Desc: "Students exchanged small gifts (temiyage) with their Malaysian buddies.",
+                part5Title: "5. Small Group Activity",
+                part5Desc: "Japanese students wrote their Malaysian buddies' names in Katakana.",
+                quizTryTitle: "Try Last Year's Quiz!",
+                quizNext: "Next Question →",
+                speechTitle: "Last Year's Student Representative Speech",
+                speechMeta: "Delivered Feb 23, 2026 by Naoto Nakamura (2-3)",
+                copyBtn: "Copy Text",
+                speechNote: "💡 Tip: Use this for length and tone, then rewrite it in your own voice!",
+                schedTitle: "Past 2 Years Exchange Schedules",
+                schedSubtitle: "Use these timelines to imagine the flow of the day.",
+                infoTitle: "Gifts, Souvenirs & Logistics",
+                giftStudentTitle: "Buddy Gifts (Students)",
+                giftStudentDesc: "An announcement will go out to all students on Jan 14. Host students give nice gifts, so be prepared! (Committee only needs to plan *when* to exchange them.)",
+                giftTeacherTitle: "Faculty Gifts (Reference)",
+                giftTeacherDesc: "Teachers handle school-level gifts (e.g., yukata last year) and boxed sweets for corporate visits. Focus on your cultural event!",
+                plannerBadge: "Interactive Planning Board",
+                plannerTitle: "Design Your 30-Minute Exchange!",
+                plannerDesc: "Edit or remove last year's items, or add brand new ideas from scratch. Copy your finished plan to send to your teacher.",
+                totalTimeLabel: "Total Time",
+                addIdeaTitle: "+ Add a New Idea",
+                addBtn: "Add",
+                resetBtn: "Reset to Last Year's Example",
+                copyPlanBtn: "Copy Plan Proposal for Teacher",
+                printBtn: "Print / Save PDF",
+                savedStatus: "💾 Auto-saved on your device",
+                toastCopied: "Copied to clipboard!",
+                toastAdded: "Idea added!",
+                toastEmpty: "Please enter an activity title"
+            },
+            ms: {
+                siteTitle: "Pertukaran Sekolah Malaysia 2026",
+                siteSubtitle: "Hab Perancangan Acara Pertukaran Budaya",
+                heroBadge: "✨ Kepada Jawatankuasa Pelajar",
+                heroTitle: "Anda TIDAK wajib meniru tahun lepas.\nIni adalah pentas ANDA!",
+                heroDesc: "Kami telah mengumpul jadual lepas, slaid tahun lalu, dan teks ucapan sebagai rujukan sahaja. Idea baharu, kreativiti, dan keunikan kumpulan anda adalah yang paling bernilai untuk menjayakan sesi 30 minit ini!",
+                heroCta1: "Rancang Sesi 30 Minit",
+                heroCta2: "Lihat Bahan Lepas",
+                card1Title: "Slot Masa Meishu",
+                card1Val: "~30 Minit",
+                card1Sub: "Persembahan & Aktiviti Interaktif",
+                card2Title: "Ucapan Alu-aluan",
+                card2Val: "Majlis Perasmian",
+                card2Sub: "Dalam Bahasa Inggeris (ada contoh)",
+                card3Title: "Makluman Awal",
+                card3Val: "Melalui Encik/Puan Kawai",
+                card3Sub: "Untuk persediaan sekolah tuan rumah",
+                card4Title: "Cadangan Awal",
+                card4Val: "Bon Odori / Soran Bushi",
+                card4Sub: "Telah dimaklumkan sebagai kemungkinan",
+                tabSlides: "📊 Slaid & Kuiz Tahun Lepas",
+                tabSpeech: "📝 Ucapan Alu-aluan",
+                tabSchedules: "📅 Jadual 2 Tahun Lepas",
+                tabInfo: "🎁 Cenderahati & Nota",
+                slidesTitle: "Pembentangan Tahun Lepas (29 Slaid)",
+                slidesSubtitle: "Pengacara pelajar mengendalikan 5 segmen utama.",
+                slidesRefBadge: "Rujukan Sahaja (Bebas Ubah)",
+                part1Title: "1. Pengenalan Ibaraki, Hitachi & Meishu",
+                part1Desc: "Memperkenalkan lokasi Jepun, Wilayah Ibaraki, jenama Hitachi, Gunung Kamine, kelab sekolah, dan program luar negara.",
+                part2Title: "2. Kuiz Jepun (4 Soalan)",
+                part2Desc: "Bunga kebangsaan Jepun (Sakura), burung simbolik (Burung Jenjang), alat penyejuk (Kipas), dan tarian Bon Odori.",
+                part3Title: "3. Tarian Soran Bushi",
+                part3Desc: "Persembahan bertenaga oleh kelab bola sepak dan bola keranjang.",
+                part4Title: "4. Pertukaran Hadiah Rakan (Buddy)",
+                part4Desc: "Pelajar bertukar cenderahati kecil dengan rakan dari Malaysia.",
+                part5Title: "5. Aktiviti Kumpulan Kecil",
+                part5Desc: "Menulis nama pelajar Malaysia dalam tulisan Katakana.",
+                quizTryTitle: "Cuba Kuiz Tahun Lepas!",
+                quizNext: "Soalan Seterusnya →",
+                speechTitle: "Ucapan Wakil Pelajar Tahun Lepas",
+                speechMeta: "Disampaikan 23 Feb 2026 oleh Naoto Nakamura (2-3)",
+                copyBtn: "Salin Teks",
+                speechNote: "💡 Tip: Gunakan ini sebagai panduan panjang dan gaya ucapan.",
+                schedTitle: "Jadual Program 2 Tahun Lepas",
+                schedSubtitle: "Rujukan untuk membayangkan perjalanan acara.",
+                infoTitle: "Hadiah, Cenderahati & Logistik",
+                giftStudentTitle: "Hadiah Rakan (Pelajar)",
+                giftStudentDesc: "Pengumuman rasmi akan dibuat pada 14 Jan. Sediakan cenderahati yang sesuai untuk rakan Malaysia anda.",
+                giftTeacherTitle: "Hadiah Pihak Guru",
+                giftTeacherDesc: "Guru akan menguruskan cenderahati sekolah (seperti yukata tahun lepas) dan kuih untuk lawatan syarikat.",
+                plannerBadge: "Papan Perancangan Interaktif",
+                plannerTitle: "Reka Sesi 30 Minit Anda Sendiri!",
+                plannerDesc: "Ubah suai item tahun lepas atau tambah idea baharu anda. Salin pelan anda untuk dihantar kepada guru.",
+                totalTimeLabel: "Jumlah Masa",
+                addIdeaTitle: "+ Tambah Idea Baharu",
+                addBtn: "Tambah",
+                resetBtn: "Tetapkan Semula ke Contoh",
+                copyPlanBtn: "Salin Cadangan Pelan",
+                printBtn: "Cetak / Simpan PDF",
+                savedStatus: "💾 Disimpan automatik pada peranti",
+                toastCopied: "Berjaya disalin!",
+                toastAdded: "Idea ditambah!",
+                toastEmpty: "Sila masukkan nama aktiviti"
+            }
+        };
+
+        let currentLang = 'ja';
+        const STORAGE_KEY = 'malaysia_exchange_2026_plan';
+
+        // Quiz Data from Uploaded PPTX
+        const quizData = [
+            {
+                q: "Q1. Which is Japan's national flower? / 日本の国花はどれ？",
+                options: ["① Cherry blossom (Sakura)", "② Hibiscus", "③ Plum"],
+                answer: 0
+            },
+            {
+                q: "Q2. Which bird is the symbol of Japan? / 日本の象徴の鳥はどれ？",
+                options: ["① Pheasant", "② Crane (ツル)", "③ Sparrow"],
+                answer: 1
+            },
+            {
+                q: "Q3. What is traditionally used to combat the heat in Japan? / 暑さ対策に使う日本の道具は？",
+                options: ["① Fan (扇子・うちわ)", "② Parasol", "③ Ice pack"],
+                answer: 0
+            },
+            {
+                q: "Q4. Which dance is a traditional Japanese summer festival dance? / 日本の夏祭りの伝統的な踊りは？",
+                options: ["① Bon Odori (盆踊り)", "② Ballet", "③ Breakdance"],
+                answer: 0
+            }
+        ];
+        let currentQuizIdx = 0;
+
+        // Default Planner Items (Last Year's Example)
+        const defaultPlan = [
+            { id: 1, title: "明秀学園・茨城の紹介 (Intro)", mins: 7, note: "スライド使用（写真・動画）" },
+            { id: 2, title: "日本クイズ大会 (Japan Quiz)", mins: 6, note: "全4問・マイク使用" },
+            { id: 3, title: "盆踊り or ソーラン節 (Group Dance)", mins: 7, note: "全体で踊る可能性あり（音響確認）" },
+            { id: 4, title: "バディとプレゼント交換 (Gift Exchange)", mins: 5, note: "手土産を渡し合う時間" },
+            { id: 5, title: "班ごとのミニ活動 (Small Group Activity)", mins: 5, note: "例：名前をカタカナで書く等" }
+        ];
+        let planItems = loadSavedPlan();
+
+        function loadSavedPlan() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('localStorage unavailable:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultPlan));
+        }
+
+        function savePlan() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(planItems));
+            } catch (e) {
+                console.warn('Could not save to localStorage:', e);
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-meishu-blue', 'shadow-sm', 'font-bold');
+                btn.classList.add('text-slate-600', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`btn-${lang}`);
+            activeBtn.classList.add('bg-white', 'text-meishu-blue', 'shadow-sm', 'font-bold');
+            activeBtn.classList.remove('text-slate-600', 'font-medium');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.innerText = i18n[lang][key];
+                }
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('tab-active');
+                b.classList.add('text-slate-500');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            activeNav.classList.add('tab-active');
+            activeNav.classList.remove('text-slate-500');
+        }
+
+        function renderQuiz() {
+            const item = quizData[currentQuizIdx];
+            document.getElementById('quiz-progress').innerText = `Q${currentQuizIdx + 1} / ${quizData.length}`;
+            document.getElementById('quiz-question').innerText = item.q;
+            const optsEl = document.getElementById('quiz-options');
+            optsEl.innerHTML = '';
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.add('hidden');
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "px-4 py-3 rounded-xl bg-white border border-indigo-200 hover:border-indigo-500 hover:bg-indigo-50 text-left text-xs sm:text-sm font-semibold text-slate-800 transition shadow-sm";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+                    if (idx === item.answer) {
+                        fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                        fb.innerText = `🎉 Correct! / 正解！ → ${item.options[item.answer]}`;
+                    } else {
+                        fb.classList.add('bg-rose-100', 'text-rose-800');
+                        fb.innerText = `❌ Nice try! Answer: ${item.options[item.answer]}`;
+                    }
+                };
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function nextQuiz() {
+            currentQuizIdx = (currentQuizIdx + 1) % quizData.length;
+            renderQuiz();
+        }
+
+        function renderPlanner() {
+            const listEl = document.getElementById('planner-list');
+            listEl.innerHTML = '';
+            let total = 0;
+
+            planItems.forEach((item, idx) => {
+                total += Number(item.mins) || 0;
+                const row = document.createElement('div');
+                row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-blue-300 transition";
+                row.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-3 flex-1">
+                        <span class="w-7 h-7 rounded-lg bg-blue-50 text-meishu-blue font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-slate-900 text-sm truncate">${escapeHtml(item.title)}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.note || '')}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <input type="number" min="1" max="30" value="${item.mins}" onchange="updateMins(${item.id}, this.value)" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-meishu-blue">
+                        <span class="text-xs font-semibold text-slate-500">min</span>
+                        <button onclick="removeIdea(${item.id})" class="no-print ml-2 p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete">
+                            🗑️
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            const totalEl = document.getElementById('total-minutes');
+            const barEl = document.getElementById('time-progress-bar');
+            totalEl.innerText = total;
+            const pct = Math.min(100, Math.round((total / 30) * 100));
+            barEl.style.width = `${pct}%`;
+
+            if (total > 30) {
+                totalEl.className = "text-rose-600";
+                barEl.className = "h-full bg-rose-600 transition-all duration-300";
+            } else if (total === 30) {
+                totalEl.className = "text-emerald-600";
+                barEl.className = "h-full bg-emerald-500 transition-all duration-300";
+            } else {
+                totalEl.className = "text-meishu-blue";
+                barEl.className = "h-full bg-meishu-blue transition-all duration-300";
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.innerText = text;
+            return div.innerHTML;
+        }
+
+        function updateMins(id, val) {
+            const item = planItems.find(x => x.id === id);
+            if (item) {
+                item.mins = Math.max(1, parseInt(val) || 1);
+                savePlan();
+                renderPlanner();
+            }
+        }
+
+        function removeIdea(id) {
+            planItems = planItems.filter(x => x.id !== id);
+            savePlan();
+            renderPlanner();
+        }
+
+        function addIdea() {
+            const titleEl = document.getElementById('new-idea-title');
+            const minsEl = document.getElementById('new-idea-mins');
+            const noteEl = document.getElementById('new-idea-note');
+
+            const title = titleEl.value.trim();
+            if (!title) {
+                showToast(i18n[currentLang].toastEmpty);
+                return;
+            }
+            planItems.push({
+                id: Date.now(),
+                title,
+                mins: Math.max(1, parseInt(minsEl.value) || 5),
+                note: noteEl.value.trim()
+            });
+            titleEl.value = '';
+            minsEl.value = '5';
+            noteEl.value = '';
+            savePlan();
+            renderPlanner();
+            showToast(i18n[currentLang].toastAdded);
+        }
+
+        function resetPlanner() {
+            planItems = JSON.parse(JSON.stringify(defaultPlan));
+            savePlan();
+            renderPlanner();
+        }
+
+        function copyToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(i18n[currentLang].toastCopied);
+        }
+
+        function copySpeech() {
+            const text = document.getElementById('speech-text').innerText;
+            copyToClipboard(text);
+        }
+
+        function copyPlan() {
+            let total = planItems.reduce((sum, i) => sum + (Number(i.mins) || 0), 0);
+            let lines = [
+                "【マレーシア学校交流 2026】文化交流イベント 企画案",
+                `合計時間: ${total}分 / 30分`,
+                "--------------------------------"
+            ];
+            planItems.forEach((item, idx) => {
+                lines.push(`${idx + 1}. ${item.title}（${item.mins}分）${item.note ? ' - ' + item.note : ''}`);
+            });
+            copyToClipboard(lines.join("\n"));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        // Init
+        window.onload = function () {
+            renderQuiz();
+            renderPlanner();
+        };
+    </script>
+</body>
+</html>
